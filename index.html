@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>7COM1076 - Task 2 Cloud Services</title>
+    <title>7COM1076 Network Assignment - Task 2</title>
     <style>
         * {
             margin: 0;
@@ -24,17 +24,17 @@
         .container {
             background: white;
             border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             max-width: 800px;
             width: 100%;
             padding: 40px;
-            animation: fadeIn 1s ease-in;
+            animation: fadeIn 0.8s ease-in;
         }
         
         @keyframes fadeIn {
             from {
                 opacity: 0;
-                transform: translateY(-20px);
+                transform: translateY(30px);
             }
             to {
                 opacity: 1;
@@ -44,157 +44,164 @@
         
         h1 {
             color: #667eea;
-            text-align: center;
             margin-bottom: 10px;
             font-size: 2.5em;
+            text-align: center;
+        }
+        
+        h2 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
         }
         
         .subtitle {
             text-align: center;
             color: #666;
             margin-bottom: 30px;
-            font-size: 1.2em;
+            font-size: 1.1em;
         }
         
         .info-box {
             background: #f8f9fa;
             border-left: 4px solid #667eea;
-            padding: 20px;
+            padding: 15px;
             margin: 20px 0;
             border-radius: 5px;
         }
         
-        .info-box h2 {
-            color: #764ba2;
-            margin-bottom: 15px;
-            font-size: 1.5em;
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
         }
         
         .info-box p {
             color: #555;
-            line-height: 1.8;
-            margin-bottom: 10px;
+            line-height: 1.6;
         }
         
-        .details {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
+        .network-diagram {
+            background: #f8f9fa;
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            font-family: monospace;
         }
         
-        .detail-item {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        .topology {
+            color: #333;
+            font-size: 14px;
+            line-height: 2;
         }
         
-        .detail-item strong {
-            color: #667eea;
-            display: block;
-            margin-bottom: 5px;
+        .highlight {
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: bold;
         }
         
         .status {
             display: inline-block;
-            padding: 8px 16px;
-            background: #4caf50;
+            background: #28a745;
             color: white;
+            padding: 5px 15px;
             border-radius: 20px;
-            font-weight: bold;
-            margin-top: 20px;
-        }
-        
-        .topology {
-            text-align: center;
-            margin: 30px 0;
-            padding: 20px;
-            background: #f0f0f0;
-            border-radius: 10px;
-        }
-        
-        .topology pre {
-            font-family: monospace;
-            font-size: 14px;
-            line-height: 1.6;
-            color: #333;
+            font-size: 0.9em;
+            margin: 10px 0;
         }
         
         footer {
             text-align: center;
-            margin-top: 30px;
+            margin-top: 40px;
             padding-top: 20px;
-            border-top: 2px solid #eee;
-            color: #888;
+            border-top: 1px solid #ddd;
+            color: #666;
+        }
+        
+        .date {
+            color: #999;
+            font-size: 0.9em;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🌐 Network Emulation Project</h1>
-        <p class="subtitle">7COM1076 Assignment - Task 2</p>
+        <h1>🌐 Cloud Services Emulation</h1>
+        <p class="subtitle">7COM1076 Network Assignment - Task 2</p>
         
         <div class="info-box">
-            <h2>📋 Project Overview</h2>
-            <p>This static website demonstrates cloud service emulation using Mininet network emulator and Render.com hosting platform.</p>
-            <p>The project implements a network topology with 3 switches and 2 hosts, where Host H1 accesses this webpage through the emulated network.</p>
+            <h3>📡 Project Overview</h3>
+            <p>This static website is hosted on Render.com and accessed through a Mininet emulated network topology consisting of 3 switches and 2 hosts.</p>
         </div>
         
-        <div class="info-box">
-            <h2>🔧 Network Configuration</h2>
+        <h2>Network Topology</h2>
+        <div class="network-diagram">
             <div class="topology">
                 <pre>
-    Internet (Cloud)
-           |
-          S3
-           |
-    S2 ―――――――― S1
-    |           |
-   H1          H2
+        ┌─────────┐
+        │  Cloud  │ (Render.com)
+        │ ☁️ Web   │
+        └────┬────┘
+             │
+        ┌────┴────┐
+        │   S3    │ (Switch 3)
+        └────┬────┘
+             │
+        ┌────┴────┐
+        │   S2    │ (Switch 2)
+        └─┬─────┬─┘
+          │     │
+     ┌────┴─┐ ┌┴────┐
+     │  S1  │ │ NAT │
+     └┬────┬┘ └─────┘
+      │    │
+   ┌──┴─┐ ┌┴──┐
+   │ H1 │ │H2 │
+   └────┘ └───┘
                 </pre>
             </div>
         </div>
         
+        <h2>Configuration Details</h2>
         <div class="info-box">
-            <h2>💡 Technical Details</h2>
-            <div class="details">
-                <div class="detail-item">
-                    <strong>Platform:</strong>
-                    Mininet Network Emulator
-                </div>
-                <div class="detail-item">
-                    <strong>Hosting:</strong>
-                    Render.com Static Site
-                </div>
-                <div class="detail-item">
-                    <strong>Topology:</strong>
-                    3 Switches, 2 Hosts
-                </div>
-                <div class="detail-item">
-                    <strong>Protocol:</strong>
-                    HTTP/HTTPS
-                </div>
-            </div>
+            <h3>Network Components</h3>
+            <p><span class="highlight">Host 1 (H1)</span>: Primary host accessing the cloud service via xterm</p>
+            <p><span class="highlight">Host 2 (H2)</span>: Secondary host in the network</p>
+            <p><span class="highlight">Switch 1 (S1)</span>: Connects H1 and H2</p>
+            <p><span class="highlight">Switch 2 (S2)</span>: Intermediate switch</p>
+            <p><span class="highlight">Switch 3 (S3)</span>: Connected to internet gateway</p>
         </div>
         
+        <h2>Access Information</h2>
         <div class="info-box">
-            <h2>✅ Implementation Steps</h2>
-            <p><strong>1.</strong> Created static website with HTML/CSS</p>
-            <p><strong>2.</strong> Deployed website to Render.com</p>
-            <p><strong>3.</strong> Configured Mininet network topology</p>
-            <p><strong>4.</strong> Connected H1 to internet via NAT</p>
-            <p><strong>5.</strong> Accessed website from H1 using xterm</p>
+            <h3>Connection Status</h3>
+            <p><span class="status">✓ Connected</span></p>
+            <p>Successfully accessed from Mininet Host H1 using xterm terminal</p>
+            <p>Commands used: <code>curl</code>, <code>wget</code>, or <code>lynx</code> web browser</p>
         </div>
         
-        <div style="text-align: center;">
-            <span class="status">✓ Website Active and Accessible</span>
+        <h2>Technologies Used</h2>
+        <div class="info-box">
+            <ul style="line-height: 2; color: #555; margin-left: 20px;">
+                <li>🔹 Mininet - Network emulation</li>
+                <li>🔹 Open vSwitch - Virtual switching</li>
+                <li>🔹 Render.com - Cloud hosting platform</li>
+                <li>🔹 HTML/CSS - Static website</li>
+                <li>🔹 Linux networking - NAT and routing</li>
+            </ul>
         </div>
         
         <footer>
-            <p><strong>7COM1076 Network Assignment</strong></p>
-            <p>Task 2: Cloud Services Emulation</p>
-            <p>Student ID: <em>studentID</em></p>
+            <p><strong>7COM1076 - Advanced Network Technologies</strong></p>
+            <p class="date">Task 2: Cloud Services Emulation</p>
+            <p class="date">November 2024</p>
         </footer>
     </div>
 </body>
